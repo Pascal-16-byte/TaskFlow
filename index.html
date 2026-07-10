@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Production Task Manager</title>
+  <meta name="description" content="TaskFlow is a production-quality task manager built with HTML5, CSS3, and vanilla JavaScript ES modules.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/darkmode.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__content">
+        <div class="hero__topbar">
+          <div>
+            <p class="eyebrow">TaskFlow Sessions 6-10</p>
+            <h1>Organize work with code you can actually learn from.</h1>
+          </div>
+
+          <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+            <span aria-hidden="true">◐</span>
+            <span id="themeToggleLabel">Dark mode</span>
+          </button>
+        </div>
+
+        <p class="hero__text">
+          TaskFlow now includes classes, inheritance, local storage, import/export, debounced search,
+          throttled UI behavior, filters, statistics, duplication, dark mode, and polished responsive interactions.
+        </p>
+
+        <div class="hero__actions">
+          <button class="btn btn--secondary" id="loadSampleButton" type="button">Load Sample Tasks</button>
+          <button class="btn btn--ghost" id="runEventLoopDemoButton" type="button">Run Event Loop Demo</button>
+          <button class="btn btn--ghost" id="clearAllButton" type="button">Clear Tasks</button>
+        </div>
+      </div>
+
+      <section class="status-strip" aria-label="Task summary">
+        <article class="status-card">
+          <span class="status-card__label">Total Tasks</span>
+          <strong class="status-card__value" id="totalTasksCount">0</strong>
+        </article>
+        <article class="status-card">
+          <span class="status-card__label">Completed</span>
+          <strong class="status-card__value" id="completedTasksCount">0</strong>
+        </article>
+        <article class="status-card">
+          <span class="status-card__label">High Priority</span>
+          <strong class="status-card__value" id="highPriorityCount">0</strong>
+        </article>
+        <article class="status-card">
+          <span class="status-card__label">Completion Rate</span>
+          <strong class="status-card__value" id="completionRate">0%</strong>
+        </article>
+      </section>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel panel--form" aria-labelledby="taskFormHeading">
+        <div class="panel__header">
+          <div>
+            <p class="panel__eyebrow">Create Tasks</p>
+            <h2 id="taskFormHeading">Task workspace</h2>
+          </div>
+          <span class="panel__badge" id="formModeBadge">Create mode</span>
+        </div>
+
+        <form class="task-form" id="taskForm" novalidate>
+          <input id="taskId" type="hidden">
+
+          <div class="field">
+            <label for="taskTitle">Task title</label>
+            <input id="taskTitle" name="taskTitle" type="text" maxlength="80" placeholder="Prepare launch checklist" required>
+            <small class="field__hint">Use a clear action statement.</small>
+          </div>
+
+          <div class="field">
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" name="taskDescription" rows="4" maxlength="240" placeholder="Add context so the task is easy to execute later."></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority" name="taskPriority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="taskCategory">Category</label>
+              <input id="taskCategory" name="taskCategory" type="text" maxlength="40" placeholder="Work, Study, Personal">
+            </div>
+
+            <div class="field">
+              <label for="taskDueDate">Due date</label>
+              <input id="taskDueDate" name="taskDueDate" type="date">
+            </div>
+          </div>
+
+          <div class="form-grid form-grid--two">
+            <div class="field">
+              <label for="taskType">Task type</label>
+              <select id="taskType" name="taskType">
+                <option value="personal">PersonalTask</option>
+                <option value="office">OfficeTask</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="taskContext">Task context</label>
+              <input id="taskContext" name="taskContext" type="text" maxlength="60" placeholder="Health, Finance, Team Alpha, Design Ops">
+            </div>
+          </div>
+
+          <div class="task-form__actions">
+            <button class="btn btn--primary" id="submitTaskButton" type="submit">Add Task</button>
+            <button class="btn btn--ghost" id="cancelEditButton" type="button" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel--controls" aria-labelledby="controlsHeading">
+        <div class="panel__header">
+          <div>
+            <p class="panel__eyebrow">Find & Manage</p>
+            <h2 id="controlsHeading">Search, filters, and data tools</h2>
+          </div>
+          <span class="panel__badge" id="visibleTaskCountBadge">0 visible</span>
+        </div>
+
+        <div class="field">
+          <label for="searchInput">Search tasks</label>
+          <input id="searchInput" type="search" placeholder="Search by title, description, category, or context">
+        </div>
+
+        <div class="filter-grid">
+          <div class="field">
+            <label for="statusFilter">Status</label>
+            <select id="statusFilter">
+              <option value="all">All</option>
+              <option value="open">Open</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="priorityFilter">Priority</label>
+            <select id="priorityFilter">
+              <option value="all">All</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="categoryFilter">Category</label>
+            <input id="categoryFilter" type="text" placeholder="Filter category">
+          </div>
+
+          <div class="field">
+            <label for="sortBy">Sort by</label>
+            <select id="sortBy">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="priority">Priority</option>
+              <option value="dueDate">Due date</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn btn--ghost btn--small" id="resetFiltersButton" type="button">Reset Filters</button>
+          <button class="btn btn--ghost btn--small" id="exportJsonButton" type="button">Export JSON</button>
+          <button class="btn btn--ghost btn--small" id="importJsonButton" type="button">Import JSON</button>
+          <input id="importJsonInput" type="file" accept="application/json" hidden>
+        </div>
+      </section>
+
+      <section class="panel panel--activity" aria-labelledby="activityHeading">
+        <div class="panel__header">
+          <div>
+            <p class="panel__eyebrow">Runtime Insight</p>
+            <h2 id="activityHeading">Execution timeline</h2>
+          </div>
+          <span class="panel__badge">Async + UI</span>
+        </div>
+
+        <div class="loader" id="loadingIndicator" hidden aria-live="polite" aria-label="Loading data">
+          <span class="loader__ring"></span>
+          <span class="loader__text">Working with your tasks...</span>
+        </div>
+
+        <div class="execution-log" id="executionLog" aria-live="polite">
+          <p class="execution-log__empty">Runtime logs appear here when TaskFlow initializes and processes async work.</p>
+        </div>
+      </section>
+
+      <section class="panel panel--stats" aria-labelledby="statsHeading">
+        <div class="panel__header">
+          <div>
+            <p class="panel__eyebrow">Statistics</p>
+            <h2 id="statsHeading">Progress snapshot</h2>
+          </div>
+          <span class="panel__badge" id="storageStatusBadge">Storage ready</span>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+      </section>
+
+      <section class="panel panel--list" aria-labelledby="taskListHeading">
+        <div class="panel__header">
+          <div>
+            <p class="panel__eyebrow">Task Board</p>
+            <h2 id="taskListHeading">Current tasks</h2>
+          </div>
+          <span class="panel__badge" id="taskCountBadge">0 tasks</span>
+        </div>
+
+        <div class="task-list" id="taskList" aria-live="polite">
+          <article class="empty-state" id="emptyState">
+            <div class="empty-state__icon" aria-hidden="true">⌛</div>
+            <h3>No tasks yet</h3>
+            <p>Create your first task, import JSON, or load the sample dataset to explore the full app.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

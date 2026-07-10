@@ -1,0 +1,54 @@
+[
+  {
+    "id": "TF-9010",
+    "title": "Prepare sprint retro prompts",
+    "description": "Draft reflection questions and gather delivery notes for the next retrospective.",
+    "priority": "high",
+    "category": "Work",
+    "dueDate": "2026-07-14",
+    "completed": false,
+    "createdAt": "2026-07-08T08:30:00.000Z",
+    "updatedAt": "2026-07-08T08:30:00.000Z",
+    "type": "office",
+    "context": "Team Falcon"
+  },
+  {
+    "id": "TF-9011",
+    "title": "Review JavaScript prototype notes",
+    "description": "Revisit classes, inheritance, and prototype chains before the weekend practice block.",
+    "priority": "medium",
+    "category": "Study",
+    "dueDate": "2026-07-16",
+    "completed": true,
+    "createdAt": "2026-07-06T06:00:00.000Z",
+    "updatedAt": "2026-07-07T10:15:00.000Z",
+    "type": "personal",
+    "context": "Learning Track"
+  },
+  {
+    "id": "TF-9012",
+    "title": "Plan health checkup booking",
+    "description": "Compare clinic slots and reserve a morning appointment.",
+    "priority": "low",
+    "category": "Personal",
+    "dueDate": "2026-07-20",
+    "completed": false,
+    "createdAt": "2026-07-05T04:45:00.000Z",
+    "updatedAt": "2026-07-05T04:45:00.000Z",
+    "type": "personal",
+    "context": "Health"
+  },
+  {
+    "id": "TF-9013",
+    "title": "Finalize design QA checklist",
+    "description": "Capture responsive edge cases and color contrast checks before handoff.",
+    "priority": "high",
+    "category": "Design",
+    "dueDate": "2026-07-12",
+    "completed": false,
+    "createdAt": "2026-07-09T09:00:00.000Z",
+    "updatedAt": "2026-07-09T09:00:00.000Z",
+    "type": "office",
+    "context": "Design Ops"
+  }
+]

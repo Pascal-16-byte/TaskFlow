@@ -1,0 +1,48 @@
+body.dark-mode {
+  --bg: #0f1722;
+  --bg-strong: #16212f;
+  --surface: rgba(17, 24, 39, 0.82);
+  --surface-strong: #16212f;
+  --surface-soft: rgba(22, 33, 47, 0.92);
+  --surface-accent: rgba(70, 121, 160, 0.16);
+  --text: #edf2f7;
+  --muted: #95a3b8;
+  --line: rgba(148, 163, 184, 0.14);
+  --line-strong: rgba(148, 163, 184, 0.2);
+  --shadow: 0 22px 56px rgba(0, 0, 0, 0.32);
+  --shadow-soft: 0 14px 32px rgba(0, 0, 0, 0.24);
+  --shadow-card: 0 14px 28px rgba(0, 0, 0, 0.2);
+  background:
+    radial-gradient(circle at top left, rgba(214, 109, 69, 0.16), transparent 26%),
+    radial-gradient(circle at top right, rgba(29, 107, 116, 0.18), transparent 22%),
+    linear-gradient(180deg, #0a1018 0%, #0f1722 100%);
+}
+
+body.dark-mode .panel,
+body.dark-mode .status-card,
+body.dark-mode .task-card,
+body.dark-mode .log-entry,
+body.dark-mode .toast,
+body.dark-mode .stat-card,
+body.dark-mode .hero__content,
+body.dark-mode .theme-toggle {
+  border-color: rgba(148, 163, 184, 0.14);
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.9), rgba(23, 32, 48, 0.82));
+}
+
+body.dark-mode .field input,
+body.dark-mode .field textarea,
+body.dark-mode .field select {
+  background: #111a28;
+  color: var(--text);
+}
+
+body.dark-mode .btn--ghost {
+  background: rgba(17, 24, 39, 0.78);
+}
+
+body.dark-mode .loader,
+body.dark-mode .execution-log__empty,
+body.dark-mode .empty-state {
+  background: rgba(17, 24, 39, 0.72);
+}
